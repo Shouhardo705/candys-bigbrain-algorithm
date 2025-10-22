@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candy's Algorithm</title>
+    <link rel="icon" type="image/png" href="hellokitty.png">
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            background: #1a1a1a;
+            color: #00ff00;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        
+        .container {
+            max-width: 600px;
+            width: 100%;
+        }
+        
+        h1 {
+            color: #00ff00;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 1.5em;
+            word-wrap: break-word;
+        }
+        
+        .algorithm {
+            background: #0a0a0a;
+            border: 2px solid #00ff00;
+            padding: 30px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+        }
+        
+        .step {
+            font-size: 1.2em;
+            margin: 20px 0;
+            opacity: 0;
+            transform: translateX(-20px);
+            word-wrap: break-word;
+        }
+        
+        .step.active {
+            animation: fadeIn 0.5s forwards;
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .output {
+            background: #0a0a0a;
+            border: 2px solid #00ff00;
+            padding: 20px;
+            border-radius: 5px;
+            min-height: 100px;
+            margin-top: 20px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        
+        button {
+            background: #00ff00;
+            color: #000;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            border-radius: 5px;
+            width: 100%;
+            margin-top: 20px;
+            transition: background 0.2s;
+        }
+        
+        button:hover {
+            background: #00cc00;
+        }
+        
+        button:active {
+            background: #00dd00;
+        }
+        
+        .status {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: #666;
+        }
+        
+        /* Mobile optimizations */
+        @media (max-width: 768px) {
+            body {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.3em;
+                margin-bottom: 30px;
+            }
+            
+            .algorithm {
+                padding: 20px;
+                margin-bottom: 20px;
+            }
+            
+            .step {
+                font-size: 1.1em;
+                margin: 15px 0;
+            }
+            
+            .output {
+                padding: 15px;
+                font-size: 0.95em;
+            }
+            
+            button {
+                padding: 12px 20px;
+                font-size: 1em;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 1.1em;
+                margin-bottom: 20px;
+            }
+            
+            .algorithm {
+                padding: 15px;
+                margin-bottom: 15px;
+            }
+            
+            .step {
+                font-size: 1em;
+                margin: 12px 0;
+            }
+            
+            .output {
+                padding: 12px;
+                font-size: 0.9em;
+                min-height: 80px;
+            }
+            
+            button {
+                padding: 10px 15px;
+                font-size: 0.95em;
+            }
+            
+            .status {
+                font-size: 0.85em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>// Candy's Algorithm Implementation</h1>
+        
+        <div class="algorithm">
+            <div class="step" id="step1">> i start</div>
+            <div class="step" id="step2">> ohs</div>
+            <div class="step" id="step3">> ateuo</div>
+            <div class="step" id="step4">> STOP</div>
+        </div>
+        
+        <div class="output" id="output">
+            Waiting for execution...
+        </div>
+        
+        <button onclick="runAlgorithm()">Execute Algorithm</button>
+        
+        <div class="status" id="status">Ready</div>
+    </div>
+
+    <script>
+        function runAlgorithm() {
+            const output = document.getElementById('output');
+            const status = document.getElementById('status');
+            const steps = ['step1', 'step2', 'step3', 'step4'];
+            
+            // Reset
+            steps.forEach(id => {
+                document.getElementById(id).classList.remove('active');
+            });
+            output.textContent = '';
+            
+            // Execute
+            setTimeout(() => {
+                document.getElementById('step1').classList.add('active');
+                output.textContent = '> Initializing...';
+                status.textContent = 'Running...';
+            }, 100);
+            
+            setTimeout(() => {
+                document.getElementById('step2').classList.add('active');
+                output.textContent += '\n> Processing ohs...';
+            }, 800);
+            
+            setTimeout(() => {
+                document.getElementById('step3').classList.add('active');
+                output.textContent += '\n> Executing ateuo...';
+            }, 1500);
+            
+            setTimeout(() => {
+                document.getElementById('step4').classList.add('active');
+                output.textContent += '\n> STOP';
+                output.textContent += '\n\n[Algorithm completed successfully]';
+                status.textContent = 'Execution complete';
+            }, 2200);
+        }
+    </script>
+</body>
+</html>
